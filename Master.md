@@ -10,87 +10,82 @@ git push -u origin main
 //
 
 
-public class Formas {
 
-    protected String color;
+public class Persona {
 
-    public Formas(String color) {
-        this.color = color;
+    private String nombre;
+    private int edad;
+
+    public Persona(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
     }
 
-    public void dibujar() {
-        System.out.println("Dibujando una forma de color " + color);
+    public String obtenerInformacion() {
+        return "Nombre: " + nombre + ", Edad: " + edad;
     }
-
-    public void establecerColor(String color) {
-        this.color = color;
-    }
-}
-
-public class Circulo extends Formas {
-    private double radio;
-
-    public Circulo(String color, double radio) {
-        super(color);
-        this.radio = radio;
-    }
-
-    public void dibujar() {
-        System.out.println("Dibujando un círculo de radio " + radio + " y color " + color);
-    }
-
-    public double calcularRadio() {
-        return radio;
-    }
-}
-
-public class Linea extends Formas {
-    private double largo;
-
-    public Linea(String color, double largo) {
-        super(color);
-        this.largo = largo;
-    }
-
-    public void dibujar() {
-        System.out.println("Dibujando una línea de largo " + largo + " y color " + color);
-    }
-}
-
-public class Triangulo extends Formas {
-    private double angulo;
-
-    public Triangulo(String color, double angulo) {
-        super(color);
-        this.angulo = angulo;
-    }
-
-    public void dibujar() {
-        System.out.println("Dibujando un triángulo con ángulo " + angulo + " y color " + color);
-    }
-
-    public double calcularArea() {
-        // Implementa el cálculo del área del triángulo aquí
-        return 0.0;
-    }
-}
-
-public class Cuadrado extends Formas {
-    private double lado;
-
-    public Cuadrado(String color, double lado) {
-        super(color);
-        this.lado = lado;
-    }
-
-    public void dibujar() {
-        System.out.println("Dibujando un cuadrado de lado " + lado + " y color " + color);
-    }
-
-    public double calcularArea() {
-       
-       
-        return 0.0;
-    }
-}
     
+    // Getters y setters para los atributos privados
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setEdad(int edad) {
+        this.edad = edad;
+    }
+}
+
+public class Doctor extends Persona {
+    private String especialidad;
+
+    public Doctor(String nombre, int edad, String especialidad) {
+        super(nombre, edad);
+        this.especialidad = especialidad;
+    }
+
+    @Override
+    public String obtenerInformacion() {
+        return super.obtenerInformacion() + ", Especialidad: " + especialidad;
+    }
+    
+    // Getters y setters específicos para Doctor
+    public String getEspecialidad() {
+        return especialidad;
+    }
+
+    public void setEspecialidad(String especialidad) {
+        this.especialidad = especialidad;
+    }
+}
+
+public class Deportista extends Persona {
+    private String deporte;
+
+    public Deportista(String nombre, int edad, String deporte) {
+        super(nombre, edad);
+        this.deporte = deporte;
+    }
+
+    @Override
+    public String obtenerInformacion() {
+        return super.obtenerInformacion() + ", Deporte: " + deporte;
+    }
+    
+    // Getters y setters específicos para Deportista
+    public String getDeporte() {
+        return deporte;
+    }
+
+    public void setDeporte(String deporte) {
+        this.deporte = deporte;
+    }
+}
+
